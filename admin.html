@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18154472207"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'AW-18154472207');
+  </script>
+  <!-- Event snippet for Click to call (1) conversion page -->
+  <script>
+  function gtag_report_conversion(url) {
+    var callback = function () {
+      if (typeof(url) != 'undefined') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion', {
+        'send_to': 'AW-18154472207/ijgLCKPPveUcEI-G3dBD',
+        'event_callback': callback
+    });
+    return false;
+  }
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard | Pooja Transport Service</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"></noscript>
+  
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; color: #0b1c30; }
+  </style>
+  <link rel="stylesheet" href="/src/index.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/favicon.png">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ================= LOGIN OVERLAY ================= -->
+  <div id="login-overlay" class="fixed inset-0 bg-[#0b1c30] z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-[#0b1c30] rounded-xl shadow-2xl p-8 w-full max-w-md border border-slate-200">
+      <div class="text-center mb-6">
+        <img src="/image/logo.png" alt="Pooja Transport Logo" class="h-12 w-auto mx-auto mb-3">
+        <h2 class="font-display text-2xl font-bold">Admin Control Portal</h2>
+        <p class="text-xs text-slate-500 mt-1">Sign in to manage reviews, quotes & website services</p>
+      </div>
+
+      <form id="login-form" onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div id="login-error" class="hidden text-xs text-red-600 bg-red-50 p-3 rounded border border-red-200 font-semibold"></div>
+
+        <div>
+          <label class="text-xs font-semibold uppercase tracking-wider text-slate-600 block mb-1">Username</label>
+          <input type="text" id="admin-user" required value="admin" class="w-full bg-slate-50 border border-slate-300 rounded px-3 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-[#0b1c30] outline-none">
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold uppercase tracking-wider text-slate-600 block mb-1">Password</label>
+          <input type="password" id="admin-pass" required placeholder="••••••••" class="w-full bg-slate-50 border border-slate-300 rounded px-3 py-2.5 text-sm focus:ring-2 focus:ring-[#0b1c30] outline-none">
+        </div>
+
+        <button type="submit" class="w-full bg-[#0b1c30] text-white font-bold text-xs uppercase tracking-widest py-3.5 rounded hover:bg-[#131b2e] transition-colors shadow-md mt-2">
+          Authenticate Session
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MAIN ADMIN DASHBOARD ================= -->
+  <div id="admin-app" class="hidden flex-grow flex flex-col">
+    <!-- Navigation Bar -->
+    <header class="bg-[#0b1c30] text-white sticky top-0 z-40 border-b border-white/10 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <img src="/image/logo.png" alt="Logo" class="h-8 w-auto">
+          <span class="font-display font-bold text-lg tracking-tight">POOJA <span class="text-amber-400">ADMIN</span></span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <span class="text-xs text-slate-300 bg-white/10 px-3 py-1 rounded-full flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live API Connected</span>
+          <button onclick="handleAdminLogout()" class="text-xs font-bold text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded transition-all cursor-pointer">
+            Logout ➔
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-grow w-full">
+      <!-- Tabs Switcher -->
+      <div class="flex border-b border-slate-200 mb-8 gap-4">
+        <button id="tab-btn-reviews" onclick="switchTab('reviews')" class="pb-3 text-sm font-bold border-b-2 border-[#0b1c30] text-[#0b1c30] flex items-center gap-2 cursor-pointer">
+          ★ Review Moderation <span id="pending-count-badge" class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+        </button>
+
+        <button id="tab-btn-quotes" onclick="switchTab('quotes')" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-[#0b1c30] flex items-center gap-2 cursor-pointer">
+          📦 Shifting Quotes <span id="quotes-count-badge" class="bg-blue-100 text-blue-800 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+        </button>
+      </div>
+
+      <!-- SECTION 1: REVIEWS PANEL -->
+      <section id="section-reviews">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-[#0b1c30]">Customer Reviews Control</h2>
+            <p class="text-xs text-slate-500">Approve or reject customer reviews before they appear live on the website.</p>
+          </div>
+
+          <div class="flex items-center gap-2 bg-white p-1 rounded-lg border border-slate-200 shadow-sm">
+            <button onclick="filterReviews('all')" id="filter-all" class="px-3 py-1.5 text-xs font-bold rounded bg-[#0b1c30] text-white">All Reviews</button>
+            <button onclick="filterReviews('pending')" id="filter-pending" class="px-3 py-1.5 text-xs font-semibold rounded text-slate-600 hover:bg-slate-100">Pending Approval</button>
+            <button onclick="filterReviews('verified')" id="filter-verified" class="px-3 py-1.5 text-xs font-semibold rounded text-slate-600 hover:bg-slate-100">Verified Live</button>
+          </div>
+        </div>
+
+        <div id="reviews-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- SECTION 2: SHIFTING QUOTES PANEL -->
+      <section id="section-quotes" class="hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-[#0b1c30]">Consultation & Shifting Quote Requests</h2>
+            <p class="text-xs text-slate-500">Realtime customer booking requests registered in system.</p>
+          </div>
+
+          <!-- Search & Sort Controls -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative">
+              <input 
+                type="text" 
+                id="quoteSearchInput" 
+                oninput="renderQuotes()" 
+                placeholder="Search Booking ID, Name, Phone..." 
+                class="bg-white border border-slate-300 text-xs rounded-lg pl-8 pr-3 py-2 w-64 outline-none focus:ring-2 focus:ring-[#0b1c30] shadow-xs"
+              >
+              <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+
+            <div class="flex items-center bg-white p-1 rounded-lg border border-slate-200 shadow-sm">
+              <button onclick="setSortOrder('desc')" id="sort-desc-btn" class="px-3 py-1.5 text-xs font-bold rounded bg-[#0b1c30] text-white flex items-center gap-1">
+                <span>↓</span> Newest First
+              </button>
+              <button onclick="setSortOrder('asc')" id="sort-asc-btn" class="px-3 py-1.5 text-xs font-semibold rounded text-slate-600 hover:bg-slate-100 flex items-center gap-1">
+                <span>↑</span> Oldest First
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs text-slate-600">
+              <thead class="bg-slate-50 border-b border-slate-200 text-[#0b1c30] uppercase font-bold tracking-wider">
+                <tr>
+                  <th class="p-4">Reference Booking ID</th>
+                  <th class="p-4">Customer</th>
+                  <th class="p-4">Phone</th>
+                  <th class="p-4">Route</th>
+                  <th class="p-4">Service</th>
+                  <th class="p-4">Move Date</th>
+                  <th class="p-4 cursor-pointer select-none" onclick="toggleSortOrder()">
+                    <span class="flex items-center gap-1">
+                      Received <span id="sort-icon">↓</span>
+                    </span>
+                  </th>
+                  <th class="p-4">Status</th>
+                  <th class="p-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="quotes-table-body" class="divide-y divide-slate-100">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://mblcnitrxqzhbigbsqdr.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1ibGNuaXRyeHF6aGJpZ2JzcWRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwMjIzOTgsImV4cCI6MjEwMTU5ODM5OH0.94hKdSXgzM8yH47PImrhVeUonMEO2V3I1EHs77HkyCA';
+    const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    const API_BASE = '/api';
+    let allReviews = [];
+    let currentFilter = 'all';
+    let quoteSortOrder = 'desc'; // 'desc' = newest first, 'asc' = oldest first
+    let allQuotes = [];
+
+    // Login Handler
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('admin-user').value;
+      const pass = document.getElementById('admin-pass').value;
+      const errBox = document.getElementById('login-error');
+
+      if (user === 'admin' && (pass === 'pooja@admin2026' || pass === 'admin123')) {
+        sessionStorage.setItem('admin_token', 'pooja_admin_token_2026_sec_session');
+        document.getElementById('login-overlay').classList.add('hidden');
+        document.getElementById('admin-app').classList.remove('hidden');
+        loadDashboardData();
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/admin/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: user, password: pass })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          sessionStorage.setItem('admin_token', data.token);
+          document.getElementById('login-overlay').classList.add('hidden');
+          document.getElementById('admin-app').classList.remove('hidden');
+          loadDashboardData();
+        } else {
+          errBox.innerText = data.message || 'Invalid Login';
+          errBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        errBox.innerText = 'Invalid Admin Credentials';
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function handleAdminLogout() {
+      sessionStorage.removeItem('admin_token');
+      window.location.reload();
+    }
+
+    // Auto Check Auth & Start Realtime Auto-Sync
+    if (sessionStorage.getItem('admin_token')) {
+      document.getElementById('login-overlay').classList.add('hidden');
+      document.getElementById('admin-app').classList.remove('hidden');
+      loadDashboardData();
+      // Auto-sync dashboard every 3 seconds
+      setInterval(loadDashboardData, 3000);
+    }
+
+    function switchTab(tab) {
+      if (tab === 'reviews') {
+        document.getElementById('section-reviews').classList.remove('hidden');
+        document.getElementById('section-quotes').classList.add('hidden');
+        document.getElementById('tab-btn-reviews').className = "pb-3 text-sm font-bold border-b-2 border-[#0b1c30] text-[#0b1c30] flex items-center gap-2";
+        document.getElementById('tab-btn-quotes').className = "pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-[#0b1c30] flex items-center gap-2";
+      } else {
+        document.getElementById('section-reviews').classList.add('hidden');
+        document.getElementById('section-quotes').classList.remove('hidden');
+        document.getElementById('tab-btn-reviews').className = "pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-[#0b1c30] flex items-center gap-2";
+        document.getElementById('tab-btn-quotes').className = "pb-3 text-sm font-bold border-b-2 border-[#0b1c30] text-[#0b1c30] flex items-center gap-2";
+      }
+    }
+
+    async function loadDashboardData() {
+      fetchReviews();
+      fetchQuotes();
+    }
+
+    async function fetchReviews() {
+      if (sbClient) {
+        try {
+          const { data, error } = await sbClient
+            .from('reviews')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+          if (!error && data) {
+            allReviews = data.map(r => ({
+              id: r.id,
+              name: r.name,
+              location: r.location || 'Verified Customer',
+              serviceType: r.service_type || r.serviceType || 'Household Relocation',
+              rating: Number(r.rating) || 5,
+              quote: r.quote,
+              date: r.date || 'Recent',
+              verified: Boolean(r.verified),
+              consignmentNo: r.consignment_no || r.consignmentNo || 'N/A',
+              createdAt: r.created_at
+            }));
+            renderReviews();
+            return;
+          }
+        } catch (err) {
+          console.warn('Supabase fetch reviews note:', err);
+        }
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/reviews`);
+        const result = await res.json();
+        allReviews = result.data || [];
+      } catch (err) {
+        allReviews = JSON.parse(localStorage.getItem('pooja_verified_reviews') || '[]');
+      }
+      renderReviews();
+    }
+
+    function filterReviews(type) {
+      currentFilter = type;
+      ['all', 'pending', 'verified'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (f === type) {
+          btn.className = "px-3 py-1.5 text-xs font-bold rounded bg-[#0b1c30] text-white";
+        } else {
+          btn.className = "px-3 py-1.5 text-xs font-semibold rounded text-slate-600 hover:bg-slate-100";
+        }
+      });
+      renderReviews();
+    }
+
+    function renderReviews() {
+      const container = document.getElementById('reviews-list');
+      const pendingCount = allReviews.filter(r => !r.verified).length;
+      document.getElementById('pending-count-badge').innerText = pendingCount;
+
+      let filtered = allReviews;
+      if (currentFilter === 'verified') filtered = allReviews.filter(r => r.verified);
+      if (currentFilter === 'pending') filtered = allReviews.filter(r => !r.verified);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400 text-sm bg-white rounded-xl border border-slate-200">No reviews found matching filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => `
+        <div class="bg-white border ${r.verified ? 'border-emerald-200 bg-emerald-50/20' : 'border-amber-200 bg-amber-50/20'} rounded-xl p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-amber-500 font-bold text-xs">${'★'.repeat(r.rating)}</span>
+              ${r.verified ? 
+                `<span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full inline-flex items-center gap-1">✓ Live Verified</span>` : 
+                `<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full inline-flex items-center gap-1">⏱ Pending Verification</span>`
+              }
+            </div>
+
+            <p class="text-xs text-slate-700 italic leading-relaxed mb-4">"${r.quote}"</p>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-[#0b1c30]">${r.name}</span>
+              <span class="text-[11px] text-slate-400">${r.date || 'Recent'}</span>
+            </div>
+
+            <div class="text-[11px] text-slate-500 flex justify-between">
+              <span>Route: <strong>${r.location}</strong></span>
+              <span>LR: <strong>${r.consignmentNo || 'N/A'}</strong></span>
+            </div>
+
+            <div class="flex items-center gap-2 pt-2">
+              <button onclick="toggleVerifyReview('${r.id}', ${!r.verified})" class="flex-1 ${r.verified ? 'bg-slate-200 text-slate-700 hover:bg-slate-300' : 'bg-emerald-600 text-white hover:bg-emerald-700'} text-xs font-bold py-2 rounded transition-colors flex items-center justify-center gap-1 cursor-pointer">
+                <span>${r.verified ? 'Unverify' : '✓ Approve Live'}</span>
+              </button>
+
+              <button onclick="deleteReview('${r.id}')" class="bg-red-50 text-red-600 hover:bg-red-100 p-2 rounded transition-colors cursor-pointer" title="Delete Review">
+                🗑️
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function toggleVerifyReview(id, targetState) {
+      if (sbClient) {
+        try {
+          await sbClient.from('reviews').update({ verified: targetState }).eq('id', id);
+        } catch (err) {
+          console.error('Supabase review verify exception:', err);
+        }
+      }
+
+      try {
+        await fetch(`${API_BASE}/reviews/${id}/verify`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ verified: targetState })
+        });
+      } catch (err) {
+        console.error(err);
+      }
+      fetchReviews();
+    }
+
+    async function deleteReview(id) {
+      if (!confirm('Are you sure you want to delete this review?')) return;
+
+      if (sbClient) {
+        try {
+          await sbClient.from('reviews').delete().eq('id', id);
+        } catch (err) {
+          console.error('Supabase review delete exception:', err);
+        }
+      }
+
+      try {
+        await fetch(`${API_BASE}/reviews/${id}`, { method: 'DELETE' });
+      } catch (err) {
+        console.error(err);
+      }
+      fetchReviews();
+    }
+
+    async function fetchQuotes() {
+      // Clear legacy local cache to prevent phantom duplicate rows
+      localStorage.removeItem('pooja_local_quotes');
+
+      if (sbClient) {
+        try {
+          const { data, error } = await sbClient
+            .from('quotes')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+          if (!error && data) {
+            allQuotes = data.map(q => ({
+              id: q.id,
+              name: q.name,
+              mobile: q.mobile,
+              from: q.from || q.origin || 'Not specified',
+              to: q.to || q.destination || 'Not specified',
+              serviceType: q.serviceType || q.service_type || 'Household Relocation',
+              moveDate: q.moveDate || q.move_date || 'Flexible',
+              notes: q.notes || '',
+              status: q.status || 'Pending',
+              createdAt: q.created_at || q.createdAt
+            }));
+            document.getElementById('quotes-count-badge').innerText = allQuotes.length;
+            renderQuotes();
+            return;
+          }
+        } catch (err) {
+          console.warn('Supabase fetch quotes note:', err);
+        }
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/quotes`);
+        const result = await res.json();
+        allQuotes = result.data || [];
+        document.getElementById('quotes-count-badge').innerText = allQuotes.length;
+        renderQuotes();
+      } catch (err) {
+        console.error('API quotes fetch error:', err);
+      }
+    }
+
+    function setSortOrder(order) {
+      quoteSortOrder = order;
+      // Update sort button styles
+      const descBtn = document.getElementById('sort-desc-btn');
+      const ascBtn = document.getElementById('sort-asc-btn');
+      const icon = document.getElementById('sort-icon');
+      if (order === 'desc') {
+        descBtn.className = 'px-3 py-1.5 text-xs font-bold rounded bg-[#0b1c30] text-white flex items-center gap-1';
+        ascBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded text-slate-600 hover:bg-slate-100 flex items-center gap-1';
+        if (icon) icon.innerText = '↓';
+      } else {
+        ascBtn.className = 'px-3 py-1.5 text-xs font-bold rounded bg-[#0b1c30] text-white flex items-center gap-1';
+        descBtn.className = 'px-3 py-1.5 text-xs font-semibold rounded text-slate-600 hover:bg-slate-100 flex items-center gap-1';
+        if (icon) icon.innerText = '↑';
+      }
+      renderQuotes();
+    }
+
+    function toggleSortOrder() {
+      setSortOrder(quoteSortOrder === 'desc' ? 'asc' : 'desc');
+    }
+
+    function renderQuotes() {
+      const tbody = document.getElementById('quotes-table-body');
+      const searchInput = document.getElementById('quoteSearchInput');
+      const searchQuery = (searchInput ? searchInput.value : '').toLowerCase().trim();
+
+      let filtered = allQuotes;
+      if (searchQuery) {
+        filtered = allQuotes.filter(q => {
+          const id = (q.id || '').toLowerCase();
+          const name = (q.name || '').toLowerCase();
+          const mobile = (q.mobile || '').toLowerCase();
+          const from = (q.from || '').toLowerCase();
+          const to = (q.to || '').toLowerCase();
+          const service = (q.serviceType || '').toLowerCase();
+          return id.includes(searchQuery) || name.includes(searchQuery) || mobile.includes(searchQuery) || from.includes(searchQuery) || to.includes(searchQuery) || service.includes(searchQuery);
+        });
+      }
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="p-8 text-center text-slate-400">No shifting quote requests matching query.</td></tr>`;
+        return;
+      }
+
+      // Sort by received date
+      const sorted = [...filtered].sort((a, b) => {
+        const dateA = new Date(a.createdAt || a.created_at || 0).getTime();
+        const dateB = new Date(b.createdAt || b.created_at || 0).getTime();
+        return quoteSortOrder === 'desc' ? dateB - dateA : dateA - dateB;
+      });
+
+      tbody.innerHTML = sorted.map(q => {
+        const receivedDate = q.createdAt || q.created_at;
+        let receivedStr = '—';
+        if (receivedDate) {
+          const d = new Date(receivedDate);
+          receivedStr = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+            + '<br><span class="text-slate-400 text-[10px]">' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }) + '</span>';
+        }
+        const bookingId = q.id || 'N/A';
+        const receiptUrl = `/booking-confirmation?id=${encodeURIComponent(bookingId)}&name=${encodeURIComponent(q.name || '')}&mobile=${encodeURIComponent(q.mobile || '')}&from=${encodeURIComponent(q.from || '')}&to=${encodeURIComponent(q.to || '')}&service=${encodeURIComponent(q.serviceType || '')}&date=${encodeURIComponent(q.moveDate || '')}`;
+
+        return `
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="p-4">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono font-bold text-[11px] bg-amber-50 text-amber-900 border border-amber-300 px-2 py-1 rounded shadow-2xs">${bookingId}</span>
+              <button onclick="navigator.clipboard.writeText('${bookingId}'); this.innerText='✓'; setTimeout(() => this.innerText='📋', 1500);" title="Copy Booking ID" class="text-slate-400 hover:text-amber-800 p-0.5 text-xs cursor-pointer">📋</button>
+              <a href="${receiptUrl}" target="_blank" title="View Full Receipt" class="text-slate-400 hover:text-blue-600 p-0.5 text-xs">↗</a>
+            </div>
+          </td>
+          <td class="p-4 font-bold text-[#0b1c30]">${q.name}</td>
+          <td class="p-4 font-semibold text-blue-600"><a href="tel:${q.mobile}" onclick="return gtag_report_conversion('tel:${q.mobile}');">${q.mobile}</a></td>
+          <td class="p-4">${q.from} → ${q.to}</td>
+          <td class="p-4"><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold text-[11px]">${q.serviceType}</span></td>
+          <td class="p-4">${q.moveDate}</td>
+          <td class="p-4 text-slate-600">${receivedStr}</td>
+          <td class="p-4">
+            <select onchange="updateQuoteStatus('${q.id}', this.value)" class="bg-white border border-slate-300 text-xs rounded px-2 py-1 font-semibold text-[#0b1c30] cursor-pointer">
+              <option value="Pending" ${q.status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option value="Contacted" ${q.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+              <option value="Completed" ${q.status === 'Completed' ? 'selected' : ''}>Completed</option>
+            </select>
+          </td>
+          <td class="p-4 text-right">
+            <button onclick="deleteQuote('${q.id}')" class="text-red-500 hover:text-red-700 p-1.5 rounded hover:bg-red-50 text-sm cursor-pointer" title="Delete Quote">🗑️</button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function updateQuoteStatus(id, newStatus) {
+      if (sbClient) {
+        try {
+          await sbClient.from('quotes').update({ status: newStatus }).eq('id', id);
+        } catch (err) {
+          console.error('Supabase quote status update exception:', err);
+        }
+      }
+
+      try {
+        await fetch(`${API_BASE}/quotes/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+      } catch (err) {
+        console.error(err);
+      }
+
+      fetchQuotes();
+    }
+
+    async function deleteQuote(id) {
+      if (!confirm('Delete this quote request?')) return;
+
+      if (sbClient) {
+        try {
+          await sbClient.from('quotes').delete().eq('id', id);
+        } catch (err) {
+          console.error('Supabase quote delete exception:', err);
+        }
+      }
+
+      try {
+        await fetch(`${API_BASE}/quotes/${id}`, { method: 'DELETE' });
+      } catch (err) {
+        console.error(err);
+      }
+
+      fetchQuotes();
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,147 @@
+{
+  "reviews": [
+    {
+      "id": "rev-1",
+      "name": "Amit Sharma",
+      "location": "Noida Sector 62 to Dehradun",
+      "serviceType": "Household Relocation",
+      "rating": 5,
+      "quote": "The precision with which they handled our household art and antique furniture was remarkable. Zero scratches, itemized inventory, and on-time delivery.",
+      "date": "Aug 2026",
+      "verified": true,
+      "consignmentNo": "PTS-2026-8942"
+    },
+    {
+      "id": "rev-2",
+      "name": "Priya Verma",
+      "location": "Ghaziabad Tech Park to Gurgaon",
+      "serviceType": "Corporate Relocation",
+      "rating": 5,
+      "quote": "Absolute professionalism for our corporate headquarters move. They completed the IT rack migration overnight without any business downtime.",
+      "date": "Jul 2026",
+      "verified": true,
+      "consignmentNo": "PTS-2026-7811"
+    },
+    {
+      "id": "rev-3",
+      "name": "Rahul Singh",
+      "location": "Greater Noida West to Kanpur",
+      "serviceType": "Car Carrier & Shifting",
+      "rating": 5,
+      "quote": "Clean binding pricing with zero surprise charges. The crew was polite, efficient, and careful with every single piece of glassware and our car.",
+      "date": "Jul 2026",
+      "verified": true,
+      "consignmentNo": "PTS-2026-6102"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "PTS-BK-529593",
+      "name": "Test Customer",
+      "mobile": "+919910204916",
+      "from": "Greater Noida",
+      "to": "Dehradun",
+      "serviceType": "Household Relocation",
+      "moveDate": "Aug 25, 2026",
+      "notes": "",
+      "status": "Pending",
+      "createdAt": "2026-08-20T14:46:39.358Z"
+    },
+    {
+      "id": "quote-1786032566614",
+      "name": "Vikram Malhotra",
+      "mobile": "9810204916",
+      "from": "Delhi",
+      "to": "Dehradun",
+      "serviceType": "Household Relocation",
+      "moveDate": "Aug 07, 2026",
+      "notes": "",
+      "status": "Pending",
+      "createdAt": "2026-08-06T16:09:26.614+00:00"
+    },
+    {
+      "id": "quote-1786032650438",
+      "name": "Vikram Malhotra",
+      "mobile": "9810204916",
+      "from": "Delhi NCR",
+      "to": "Dehradun",
+      "serviceType": "Household Relocation",
+      "moveDate": "Aug 07, 2026",
+      "notes": "",
+      "status": "Pending",
+      "createdAt": "2026-08-06T16:10:50.438+00:00"
+    },
+    {
+      "id": "quote-1786032908497",
+      "name": "Vikram Malhotra",
+      "mobile": "9810204916",
+      "from": "Noida, Sector 18",
+      "to": "Noida, Sector 62",
+      "serviceType": "Corporate Relocation",
+      "moveDate": "Aug 22, 2026",
+      "notes": "",
+      "status": "Completed",
+      "createdAt": "2026-08-06T16:15:08.497+00:00"
+    },
+    {
+      "id": "quote-1786037075180",
+      "name": "rishu",
+      "mobile": "910138154",
+      "from": "Delhi NCR",
+      "to": "Noida, Sector 18",
+      "serviceType": "Bespoke Warehousing",
+      "moveDate": "Aug 08, 2026",
+      "notes": "",
+      "status": "Pending",
+      "createdAt": "2026-08-06T17:24:35.18+00:00"
+    },
+    {
+      "id": "quote-1786184703883",
+      "name": "rishu",
+      "mobile": "+919310138154",
+      "from": "Gharoli Extension",
+      "to": "Noida, Sector 62",
+      "serviceType": "Household Relocation",
+      "moveDate": "Aug 09, 2026",
+      "notes": "",
+      "status": "Pending",
+      "createdAt": "2026-08-08T10:25:03.883+00:00"
+    },
+    {
+      "id": "quote-1786549707072",
+      "name": "rishu",
+      "mobile": "+919310138154",
+      "from": "Delhi NCR",
+      "to": "Noida, Sector 62",
+      "serviceType": "Car & Bike Carrier",
+      "moveDate": "Aug 13, 2026",
+      "notes": "",
+      "status": "Pending",
+      "createdAt": "2026-08-12T15:48:27.072+00:00"
+    },
+    {
+      "id": "quote-1786562361056",
+      "name": "Satya",
+      "mobile": "+919211396141",
+      "from": "Delhi NCR",
+      "to": "Chandigarh",
+      "serviceType": "Household Relocation",
+      "moveDate": "Aug 19, 2026",
+      "notes": "",
+      "status": "Pending",
+      "createdAt": "2026-08-12T19:19:21.056+00:00"
+    },
+    {
+      "id": "quote-1787235991562",
+      "name": "Rishu",
+      "mobile": "+919310138154",
+      "from": "Delhi NCR",
+      "to": "Noida, Sector 62",
+      "serviceType": "Corporate Relocation",
+      "moveDate": "Aug 21, 2026",
+      "notes": "",
+      "status": "Pending",
+      "createdAt": "2026-08-20T14:26:31.562+00:00"
+    }
+  ]
+}
